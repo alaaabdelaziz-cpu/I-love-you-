@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>till the letter became you. — I Love You in 52+ Languages</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Italic Serif), Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #050505;
+            color: #f5f5f5;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .font-serif-italic {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Subtle Film Grain */
+        .film-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Custom Range Sliders */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.14);
+            height: 4px;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.18);
+        }
+
+        /* Canvas container */
+        #canvas-wrapper {
+            touch-action: none; /* Smooth finger scrubbing on mobile */
+        }
+
+        /* Drag-over glow */
+        #canvas-wrapper.dragover {
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 255, 255, 0.25);
+        }
+
+        /* Zoom Lens Circle */
+        #zoom-lens {
+            position: fixed;
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.9), inset 0 0 18px rgba(255, 255, 255, 0.12);
+            pointer-events: none;
+            z-index: 45;
+            overflow: hidden;
+            background: #050505;
+            transform: translate(-50%, -125%);
+            opacity: 0;
+            transition: opacity 0.15s ease;
+        }
+
+        /* Clean Mode (hide UI for screen recording) */
+        body.clean-mode .hide-in-clean {
+            opacity: 0 !important;
+            pointer-events: none !important;
+            transform: translateY(10px);
+        }
+        body.clean-mode #exit-clean-btn {
+            opacity: 0.45 !important;
+            pointer-events: auto !important;
+        }
+        body.clean-mode #exit-clean-btn:hover {
+            opacity: 1 !important;
+        }
+
+        /* Subtle code syntax cursor blink */
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .cursor-blink {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: #f472b6;
+            vertical-align: middle;
+            margin-left: 2px;
+            animation: blink 1s infinite;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center relative selection:bg-white selection:text-black">
+
+    <!-- Subtle Film Grain -->
+    <div class="film-grain"></div>
+
+    <!-- Floating Exit Clean Mode Button -->
+    <button id="exit-clean-btn" class="fixed top-4 right-4 z-50 opacity-0 pointer-events-none flex items-center gap-1.5 bg-black/70 backdrop-blur-md border border-white/25 px-3 py-1.5 rounded-full text-[11px] font-medium text-white transition-all cursor-pointer">
+        <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+        <span>Show Controls</span>
+    </button>
+
+    <!-- Main Centered Vertical Layout (Reel Style) -->
+    <div class="w-full max-w-[480px] mx-auto px-3 sm:px-4 pt-5 pb-10 flex flex-col items-center">
+
+        <!-- 1. Editorial Top Header -->
+        <header class="w-full text-center mb-3 transition-all duration-300">
+            <h1 class="font-serif-italic text-2xl sm:text-[28px] font-medium tracking-tight text-white/95 drop-shadow-[0_2px_12px_rgba(255,255,255,0.18)]">
+                till the letter became you.
+            </h1>
+            <p class="text-[11px] sm:text-xs text-neutral-400 tracking-wide mt-1">
+                Hover or touch the portrait to reveal the language
+            </p>
+        </header>
+
+        <!-- 2. Main Typographic Portrait Canvas -->
+        <div id="canvas-wrapper" class="relative w-full aspect-[4/5] bg-[#050505] rounded-xl overflow-hidden border border-white/10 shadow-[0_0_60px_rgba(0,0,0,0.95)] cursor-crosshair select-none">
+
+            <!-- Main High-DPI Canvas -->
+            <canvas id="portrait-canvas" class="w-full h-full block"></canvas>
+
+            <!-- Subtle Bottom Vignette -->
+            <div class="absolute inset-x-0 bottom-0 h-16 pointer-events-none bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent"></div>
+
+            <!-- Initial Prominent Upload Overlay (visible only before user uploads a photo) -->
+            <div id="initial-upload-overlay" class="hide-in-clean absolute inset-x-0 bottom-5 flex flex-col items-center justify-center z-20 pointer-events-none px-4 transition-all duration-300">
+                <button id="hero-upload-btn" type="button" class="pointer-events-auto flex items-center gap-2 bg-white text-black hover:bg-neutral-200 active:scale-95 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full shadow-[0_0_25px_rgba(255,255,255,0.45)] transition-all cursor-pointer">
+                    <i data-lucide="upload" class="w-4 h-4"></i>
+                    <span>Upload Your Photo</span>
+                </button>
+                <span class="text-[10px] text-white/65 mt-2 tracking-wider uppercase drop-shadow">
+                    or drag &amp; drop onto the portrait
+                </span>
+            </div>
+
+            <!-- Tiny Bottom Reel-Style Watermark / Label -->
+            <div class="absolute bottom-2.5 inset-x-0 flex items-center justify-center gap-3 text-[9px] tracking-[0.25em] uppercase text-white/35 pointer-events-none font-mono-code">
+                <span>52+ Languages</span>
+                <span>•</span>
+                <span>7,000+ Letters</span>
+            </div>
+
+            <!-- Hidden File Input -->
+            <input id="photo-input" type="file" accept="image/*" class="hidden" />
+        </div>
+
+        <!-- 3. Floating / Sticky Language Inspector HUD -->
+        <div id="inspector-hud" class="fixed z-40 pointer-events-none opacity-0 transition-opacity duration-150 bg-black/80 backdrop-blur-xl border border-white/25 px-3.5 py-2 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.85)] flex items-center gap-3">
+            <div class="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_#fff] shrink-0"></div>
+            <div class="flex flex-col leading-tight">
+                <span id="hud-phrase" class="text-sm sm:text-[15px] font-semibold text-white tracking-wide">Je t'aime</span>
+                <span id="hud-lang" class="text-[10px] uppercase tracking-[0.16em] text-neutral-400">French</span>
+            </div>
+        </div>
+
+        <!-- Magnifying Zoom Lens Circle -->
+        <div id="zoom-lens">
+            <canvas id="lens-canvas" width="112" height="112" class="w-full h-full block"></canvas>
+        </div>
+
+        <!-- 4. Reel Caption Line -->
+        <div class="w-full text-center mt-4 mb-3 px-2">
+            <p class="text-[13px] sm:text-sm font-medium text-white/95 leading-snug">
+                POV: I wrote &ldquo;I love you&rdquo; 7,000 times&hellip;<br>
+                till the letter became <span class="font-serif-italic text-white">you</span> &#129293;
+            </p>
+        </div>
+
+        <!-- 5. macOS-style Dark Code Card (love-letter.js) -->
+        <div class="w-full rounded-xl bg-[#0b0b0e] border border-white/10 shadow-2xl overflow-hidden mb-4">
+            <!-- Window Header -->
+            <div class="flex items-center justify-between px-3.5 py-2 bg-white/[0.03] border-b border-white/[0.07]">
+                <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
+                </div>
+                <span class="font-mono-code text-[10px] text-neutral-500">love-letter.js</span>
+                <div class="w-8"></div>
+            </div>
+            <!-- Code Content -->
+            <div class="p-3.5 sm:p-4 font-mono-code text-[11px] sm:text-xs leading-relaxed overflow-x-auto">
+                <div class="text-neutral-500 italic">
+                    <span class="text-neutral-600 select-none mr-2">1</span>// i wrote "I love you" 7,000 times... 🤍
+                </div>
+                <div>
+                    <span class="text-neutral-600 select-none mr-2">2</span><span class="text-purple-400">const</span> <span class="text-sky-300">words</span> = <span class="text-amber-300">loveIn</span>(<span class="text-emerald-300">52</span>) <span class="text-neutral-500 italic">// languages</span>
+                </div>
+                <div>
+                    <span class="text-neutral-600 select-none mr-2">3</span><span class="text-sky-300">camera</span>.<span class="text-amber-300">zoomOut</span>(<span class="text-neutral-400">from:</span> <span class="text-rose-300">'I love you'</span>)
+                </div>
+                <div>
+                    <span class="text-neutral-600 select-none mr-2">4</span><span class="text-sky-300">words</span>.<span class="text-amber-300">become</span>(<span class="text-white">myPhoto</span>).<span class="text-amber-300">blackAndWhite</span>()<span class="cursor-blink"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Compact Collapsible Controls Bar -->
+        <div class="hide-in-clean w-full rounded-xl bg-[#0e0e11]/95 backdrop-blur-xl border border-white/12 p-3 shadow-2xl transition-all duration-300">
+            <!-- Action Buttons Row -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                    <button id="bar-upload-btn" type="button" class="flex items-center gap-1.5 bg-white text-black hover:bg-neutral-200 active:scale-95 text-[11px] font-semibold px-3 py-1.5 rounded-full transition-all cursor-pointer">
+                        <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                        <span>Upload Photo</span>
+                    </button>
+                    <button id="toggle-lens-btn" type="button" class="flex items-center gap-1.5 bg-white/15 text-white border border-white/25 hover:bg-white/25 active:scale-95 text-[11px] font-medium px-2.5 py-1.5 rounded-full transition-all cursor-pointer" title="Toggle Magnifying Zoom Lens">
+                        <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                        <span>Lens</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                    <button id="save-btn" type="button" class="flex items-center gap-1 bg-white/10 hover:bg-white/20 text-white text-[11px] font-medium px-2.5 py-1.5 rounded-full border border-white/15 transition-all cursor-pointer" title="Save Portrait as PNG">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Save</span>
+                    </button>
+                    <button id="clean-mode-btn" type="button" class="flex items-center gap-1 bg-white/10 hover:bg-white/20 text-white text-[11px] font-medium px-2.5 py-1.5 rounded-full border border-white/15 transition-all cursor-pointer" title="Hide UI for recording">
+                        <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Clean</span>
+                    </button>
+                    <button id="toggle-sliders-btn" type="button" class="flex items-center justify-center w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all cursor-pointer" title="Adjust Settings">
+                        <i id="sliders-chevron" data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Collapsible Sliders Panel -->
+            <div id="sliders-panel" class="grid grid-cols-3 gap-3 mt-3 pt-3 border-t border-white/10">
+                <div class="flex flex-col gap-1.5">
+                    <div class="flex justify-between text-[10px] text-neutral-400">
+                        <span>Contrast</span>
+                        <span id="val-contrast" class="text-white font-mono-code">1.45</span>
+                    </div>
+                    <input id="slider-contrast" type="range" min="0.8" max="2.6" step="0.05" value="1.45" />
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <div class="flex justify-between text-[10px] text-neutral-400">
+                        <span>Density</span>
+                        <span id="val-density" class="text-white font-mono-code">7px</span>
+                    </div>
+                    <input id="slider-density" type="range" min="5" max="12" step="0.5" value="7" />
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <div class="flex justify-between text-[10px] text-neutral-400">
+                        <span>Bright</span>
+                        <span id="val-brightness" class="text-white font-mono-code">1.05</span>
+                    </div>
+                    <input id="slider-brightness" type="range" min="0.6" max="1.6" step="0.05" value="1.05" />
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Subtle Toast Notification -->
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-neutral-900/95 border border-white/20 text-white text-xs font-medium px-4 py-2 rounded-full shadow-2xl opacity-0 pointer-events-none transition-all duration-300 -translate-y-2">
+        Saved!
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // 56 Languages of "I love you"
+        const LOVE_PHRASES = [
+            { phrase: "I love you", lang: "English" },
+            { phrase: "بحبك", lang: "Egyptian Arabic" },
+            { phrase: "أحبك", lang: "Arabic" },
+            { phrase: "Je t'aime", lang: "French" },
+            { phrase: "Te amo", lang: "Spanish" },
+            { phrase: "Ti amo", lang: "Italian" },
+            { phrase: "Ich liebe dich", lang: "German" },
+            { phrase: "愛してる", lang: "Japanese" },
+            { phrase: "사랑해", lang: "Korean" },
+            { phrase: "我爱你", lang: "Chinese (Simplified)" },
+            { phrase: "我愛你", lang: "Chinese (Traditional)" },
+            { phrase: "मैं तुमसे प्यार करता हूँ", lang: "Hindi" },
+            { phrase: "Seni seviyorum", lang: "Turkish" },
+            { phrase: "Σ' αγαπώ", lang: "Greek" },
+            { phrase: "Я тебя люблю", lang: "Russian" },
+            { phrase: "Eu te amo", lang: "Portuguese" },
+            { phrase: "Ik hou van jou", lang: "Dutch" },
+            { phrase: "Jag älskar dig", lang: "Swedish" },
+            { phrase: "Kocham cię", lang: "Polish" },
+            { phrase: "دوستت دارم", lang: "Persian (Farsi)" },
+            { phrase: "אני אוהב אותך", lang: "Hebrew" },
+            { phrase: "Nakupenda", lang: "Swahili" },
+            { phrase: "مجھے تم سے پیار ہے", lang: "Urdu" },
+            { phrase: "Mahal kita", lang: "Filipino" },
+            { phrase: "ฉันรักคุณ", lang: "Thai" },
+            { phrase: "Anh yêu em", lang: "Vietnamese" },
+            { phrase: "Aku cinta kamu", lang: "Indonesian" },
+            { phrase: "Jeg elsker dig", lang: "Danish" },
+            { phrase: "Jeg elsker deg", lang: "Norwegian" },
+            { phrase: "Minä rakastan sinua", lang: "Finnish" },
+            { phrase: "Miluji tě", lang: "Czech" },
+            { phrase: "Szeretlek", lang: "Hungarian" },
+            { phrase: "Te iubesc", lang: "Romanian" },
+            { phrase: "Я тебе кохаю", lang: "Ukrainian" },
+            { phrase: "Обичам те", lang: "Bulgarian" },
+            { phrase: "Volim te", lang: "Croatian" },
+            { phrase: "Ljubim te", lang: "Slovenian" },
+            { phrase: "Ľúbim ťa", lang: "Slovak" },
+            { phrase: "T'estimo", lang: "Catalan" },
+            { phrase: "Maite zaitut", lang: "Basque" },
+            { phrase: "Is breá liom thú", lang: "Irish" },
+            { phrase: "Rwy'n dy garu di", lang: "Welsh" },
+            { phrase: "Ég elska þig", lang: "Icelandic" },
+            { phrase: "Aš tave myliu", lang: "Lithuanian" },
+            { phrase: "Es tevi mīlu", lang: "Latvian" },
+            { phrase: "Ma armastan sind", lang: "Estonian" },
+            { phrase: "Të dua", lang: "Albanian" },
+            { phrase: "მიყვარხარ", lang: "Georgian" },
+            { phrase: "Ես սիրում եմ քեզ", lang: "Armenian" },
+            { phrase: "Mən səni sevirəm", lang: "Azerbaijani" },
+            { phrase: "Мен сені сүйемін", lang: "Kazakh" },
+            { phrase: "Saya cinta padamu", lang: "Malay" },
+            { phrase: "நான் உன்னை காதலிக்கிறேன்", lang: "Tamil" },
+            { phrase: "నేను నిన్ను ప్రేమిస్తున్నాను", lang: "Telugu" },
+            { phrase: "আমি তোমায় ভালোবাসি", lang: "Bengali" },
+            { phrase: "Aloha wau ia ʻoe", lang: "Hawaiian" }
+        ];
+
+        // DOM References
+        const canvasWrapper = document.getElementById('canvas-wrapper');
+        const canvas = document.getElementById('portrait-canvas');
+        const ctx = canvas.getContext('2d');
+        const lensCanvas = document.getElementById('lens-canvas');
+        const lensCtx = lensCanvas.getContext('2d');
+        const zoomLens = document.getElementById('zoom-lens');
+        const inspectorHud = document.getElementById('inspector-hud');
+        const hudPhrase = document.getElementById('hud-phrase');
+        const hudLang = document.getElementById('hud-lang');
+        const photoInput = document.getElementById('photo-input');
+        const heroUploadBtn = document.getElementById('hero-upload-btn');
+        const barUploadBtn = document.getElementById('bar-upload-btn');
+        const initialUploadOverlay = document.getElementById('initial-upload-overlay');
+        const toggleLensBtn = document.getElementById('toggle-lens-btn');
+        const saveBtn = document.getElementById('save-btn');
+        const cleanModeBtn = document.getElementById('clean-mode-btn');
+        const exitCleanBtn = document.getElementById('exit-clean-btn');
+        const toggleSlidersBtn = document.getElementById('toggle-sliders-btn');
+        const slidersPanel = document.getElementById('sliders-panel');
+        const sliderContrast = document.getElementById('slider-contrast');
+        const sliderDensity = document.getElementById('slider-density');
+        const sliderBrightness = document.getElementById('slider-brightness');
+        const valContrast = document.getElementById('val-contrast');
+        const valDensity = document.getElementById('val-density');
+        const valBrightness = document.getElementById('val-brightness');
+        const toast = document.getElementById('toast');
+
+        // App State
+        const state = {
+            image: null,
+            contrast: 1.45,
+            density: 7, // base font size in CSS px
+            brightness: 1.05,
+            lensEnabled: true,
+            cleanMode: false,
+            spatialMap: [] // stores { x, y, w, h, phrase, lang }
+        };
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2200);
+        }
+
+        // Generate an artistic default couple silhouette canvas so the page looks stunning immediately on load
+        function createPlaceholderImage() {
+            const off = document.createElement('canvas');
+            off.width = 480;
+            off.height = 600;
+            const octx = off.getContext('2d');
+
+            // Deep dark background
+            octx.fillStyle = '#050505';
+            octx.fillRect(0, 0, off.width, off.height);
+
+            // Soft moonlight glow behind the couple
+            const moonGlow = octx.createRadialGradient(240, 265, 25, 240, 265, 250);
+            moonGlow.addColorStop(0, 'rgba(255,255,255,0.95)');
+            moonGlow.addColorStop(0.42, 'rgba(180,180,180,0.48)');
+            moonGlow.addColorStop(0.75, 'rgba(60,60,60,0.16)');
+            moonGlow.addColorStop(1, 'rgba(5,5,5,0)');
+            octx.fillStyle = moonGlow;
+            octx.fillRect(0, 0, off.width, off.height);
+
+            // Artistic couple heads & shoulders silhouettes (bright highlights for faces to emerge from letters)
+            // Left face (him)
+            const g1 = octx.createRadialGradient(178, 295, 10, 178, 305, 92);
+            g1.addColorStop(0, '#ffffff');
+            g1.addColorStop(0.65, '#888888');
+            g1.addColorStop(1, 'rgba(10,10,10,0)');
+            octx.fillStyle = g1;
+            octx.beginPath();
+            octx.ellipse(178, 305, 68, 86, -0.06, 0, Math.PI * 2);
+            octx.fill();
+
+            // Left shoulder
+            const s1 = octx.createRadialGradient(140, 480, 15, 140, 500, 160);
+            s1.addColorStop(0, '#d4d4d4');
+            s1.addColorStop(1, 'rgba(5,5,5,0)');
+            octx.fillStyle = s1;
+            octx.beginPath();
+            octx.ellipse(140, 505, 130, 110, 0, 0, Math.PI * 2);
+            octx.fill();
+
+            // Right face (her leaning close)
+            const g2 = octx.createRadialGradient(302, 315, 10, 302, 325, 86);
+            g2.addColorStop(0, '#ffffff');
+            g2.addColorStop(0.65, '#999999');
+            g2.addColorStop(1, 'rgba(10,10,10,0)');
+            octx.fillStyle = g2;
+            octx.beginPath();
+            octx.ellipse(302, 325, 64, 80, 0.1, 0, Math.PI * 2);
+            octx.fill();
+
+            // Right shoulder
+            const s2 = octx.createRadialGradient(335, 500, 15, 335, 515, 150);
+            s2.addColorStop(0, '#e5e5e5');
+            s2.addColorStop(1, 'rgba(5,5,5,0)');
+            octx.fillStyle = s2;
+            octx.beginPath();
+            octx.ellipse(335, 515, 125, 105, 0, 0, Math.PI * 2);
+            octx.fill();
+
+            // Subtle dark heart outline in the top center glow
+            octx.fillStyle = 'rgba(255,255,255,0.22)';
+            octx.beginPath();
+            const hx = 240, hy = 155, hs = 28;
+            octx.moveTo(hx, hy + hs * 0.3);
+            octx.bezierCurveTo(hx, hy, hx - hs, hy, hx - hs, hy + hs * 0.45);
+            octx.bezierCurveTo(hx - hs, hy + hs * 0.95, hx, hy + hs * 1.25, hx, hy + hs * 1.55);
+            octx.bezierCurveTo(hx, hy + hs * 1.25, hx + hs, hy + hs * 0.95, hx + hs, hy + hs * 0.45);
+            octx.bezierCurveTo(hx + hs, hy, hx, hy, hx, hy + hs * 0.3);
+            octx.fill();
+
+            return off;
+        }
+
+        // Core Typographic Portrait Renderer
+        function renderPortrait() {
+            const rect = canvasWrapper.getBoundingClientRect();
+            const cssW = Math.max(100, Math.floor(rect.width));
+            const cssH = Math.max(100, Math.floor(rect.height));
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            canvas.width = cssW * dpr;
+            canvas.height = cssH * dpr;
+            canvas.style.width = `${cssW}px`;
+            canvas.style.height = `${cssH}px`;
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            // Clear with deep black background
+            ctx.fillStyle = '#050505';
+            ctx.fillRect(0, 0, cssW, cssH);
+
+            // Source image (uploaded photo or placeholder)
+            const source = state.image || createPlaceholderImage();
+
+            // Draw source onto offscreen canvas with "object-fit: cover" crop
+            const off = document.createElement('canvas');
+            off.width = cssW;
+            off.height = cssH;
+            const octx = off.getContext('2d', { willReadFrequently: true });
+
+            const srcW = source.naturalWidth || source.width;
+            const srcH = source.naturalHeight || source.height;
+            const srcRatio = srcW / srcH;
+            const dstRatio = cssW / cssH;
+
+            let drawW, drawH, offsetX, offsetY;
+            if (srcRatio > dstRatio) {
+                drawH = cssH;
+                drawW = srcW * (cssH / srcH);
+                offsetX = (cssW - drawW) / 2;
+                offsetY = 0;
+            } else {
+                drawW = cssW;
+                drawH = srcH * (cssW / srcW);
+                offsetX = 0;
+                offsetY = (cssH - drawH) / 2;
+            }
+
+            octx.drawImage(source, offsetX, offsetY, drawW, drawH);
+            const imgData = octx.getImageData(0, 0, cssW, cssH).data;
+
+            // Typography & Grid Parameters
+            const fontSize = state.density;
+            const lineHeight = fontSize * 1.12;
+            const avgCharWidth = fontSize * 0.54;
+            const contrast = state.contrast;
+            const brightness = state.brightness;
+
+            ctx.textBaseline = 'top';
+            state.spatialMap = [];
+
+            let phraseIdx = 0;
+            const numRows = Math.ceil(cssH / lineHeight);
+
+            for (let r = 0; r < numRows; r++) {
+                const y = r * lineHeight;
+                const sampleY = Math.min(cssH - 1, Math.max(0, Math.floor(y + lineHeight * 0.5)));
+
+                // Offset start slightly per row for natural brick/editorial texture
+                let x = -((r * 19) % 45);
+                const rowItems = [];
+
+                while (x < cssW) {
+                    const item = LOVE_PHRASES[phraseIdx % LOVE_PHRASES.length];
+                    phraseIdx++;
+
+                    const phraseText = item.phrase + ' · ';
+                    const estWidth = Math.max(fontSize * 3, phraseText.length * avgCharWidth);
+
+                    // Sample luminance at center of this phrase (or average of 3 points for crisp detail)
+                    const px = Math.min(cssW - 1, Math.max(0, Math.floor(x + estWidth * 0.5)));
+                    const idx = (sampleY * cssW + px) * 4;
+                    const R = imgData[idx];
+                    const G = imgData[idx + 1];
+                    const B = imgData[idx + 2];
+
+                    // Perceived luminance (0..1)
+                    let lum = (0.299 * R + 0.587 * G + 0.114 * B) / 255;
+
+                    // Apply brightness & contrast curve
+                    lum = (lum - 0.5) * contrast + 0.5;
+                    lum *= brightness;
+                    lum = Math.max(0.03, Math.min(1, lum));
+
+                    // Render word-by-word or character-segment luminance for ultra-sharp faces
+                    const segFontWeight = lum > 0.62 ? '600' : (lum > 0.35 ? '500' : '400');
+                    ctx.font = `${segFontWeight} ${fontSize}px "Inter", "Noto Sans", sans-serif`;
+
+                    const actualWidth = ctx.measureText(phraseText).width;
+
+                    // Draw sub-segments for crisp photographic facial features
+                    const drawXStart = Math.max(0, Math.floor(x));
+                    const drawXEnd = Math.min(cssW, Math.ceil(x + actualWidth));
+
+                    if (drawXEnd > drawXStart) {
+                        const midX = Math.floor((drawXStart + drawXEnd) / 2);
+                        const midIdx = (sampleY * cssW + midX) * 4;
+                        let segLum = (0.299 * imgData[midIdx] + 0.587 * imgData[midIdx + 1] + 0.114 * imgData[midIdx + 2]) / 255;
+                        segLum = Math.max(0.04, Math.min(1, ((segLum - 0.5) * contrast + 0.5) * brightness));
+
+                        // Crisp white/silver tone with opacity proportional to luminance
+                        const grayVal = Math.floor(140 + segLum * 115);
+                        ctx.fillStyle = `rgba(${grayVal}, ${grayVal}, ${grayVal}, ${Math.min(1, 0.08 + segLum * 0.94)})`;
+                        ctx.fillText(phraseText, x, y);
+
+                        // Save to spatial map for fast hover/touch language inspection
+                        rowItems.push({
+                            x: x,
+                            w: actualWidth,
+                            phrase: item.phrase,
+                            lang: item.lang
+                        });
+                    }
+
+                    x += actualWidth;
+                }
+
+                state.spatialMap.push({
+                    y: y,
+                    h: lineHeight,
+                    items: rowItems
+                });
+            }
+        }
+
+        // Lookup language under (x, y) in CSS coordinates
+        function lookupLanguage(cssX, cssY) {
+            if (cssY < 0 || cssX < 0) return null;
+            for (let i = 0; i < state.spatialMap.length; i++) {
+                const row = state.spatialMap[i];
+                if (cssY >= row.y && cssY <= row.y + row.h) {
+                    for (let j = 0; j < row.items.length; j++) {
+                        const item = row.items[j];
+                        if (cssX >= item.x && cssX <= item.x + item.w) {
+                            return item;
+                        }
+                    }
+                }
+            }
+            return null;
+        }
+
+        // Handle Pointer Move (Mouse & Touch)
+        function handleInspect(clientX, clientY, isTouch) {
+            const rect = canvas.getBoundingClientRect();
+            const cssX = clientX - rect.left;
+            const cssY = clientY - rect.top;
+
+            if (cssX < 0 || cssX > rect.width || cssY < 0 || cssY > rect.height) {
+                hideInspector();
+                return;
+            }
+
+            const hit = lookupLanguage(cssX, cssY);
+            if (hit) {
+                hudPhrase.textContent = hit.phrase;
+                hudLang.textContent = hit.lang;
+                inspectorHud.style.opacity = '1';
+
+                if (isTouch) {
+                    // On mobile, dock HUD cleanly near bottom center so thumb never covers it
+                    inspectorHud.style.left = '50%';
+                    inspectorHud.style.top = 'auto';
+                    inspectorHud.style.bottom = '20px';
+                    inspectorHud.style.transform = 'translateX(-50%)';
+                } else {
+                    // On desktop, float near cursor
+                    const hudX = Math.min(window.innerWidth - 170, Math.max(16, clientX + 18));
+                    const hudY = Math.max(16, clientY - 56);
+                    inspectorHud.style.bottom = 'auto';
+                    inspectorHud.style.left = `${hudX}px`;
+                    inspectorHud.style.top = `${hudY}px`;
+                    inspectorHud.style.transform = 'none';
+                }
+            }
+
+            // Update Magnifying Zoom Lens
+            if (state.lensEnabled) {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const lensSize = 112;
+                const zoom = 2.6;
+                const srcRadius = (lensSize / 2) / zoom;
+
+                lensCtx.fillStyle = '#050505';
+                lensCtx.fillRect(0, 0, lensSize, lensSize);
+
+                lensCtx.drawImage(
+                    canvas,
+                    (cssX - srcRadius) * dpr,
+                    (cssY - srcRadius) * dpr,
+                    (srcRadius * 2) * dpr,
+                    (srcRadius * 2) * dpr,
+                    0,
+                    0,
+                    lensSize,
+                    lensSize
+                );
+
+                // Subtle crosshair dot in center of lens
+                lensCtx.fillStyle = 'rgba(255,255,255,0.4)';
+                lensCtx.beginPath();
+                lensCtx.arc(lensSize / 2, lensSize / 2, 1.5, 0, Math.PI * 2);
+                lensCtx.fill();
+
+                zoomLens.style.left = `${clientX}px`;
+                zoomLens.style.top = `${isTouch ? clientY - 24 : clientY}px`;
+                zoomLens.style.opacity = '1';
+            } else {
+                zoomLens.style.opacity = '0';
+            }
+        }
+
+        function hideInspector() {
+            inspectorHud.style.opacity = '0';
+            zoomLens.style.opacity = '0';
+        }
+
+        // Mouse & Touch Event Listeners on Canvas Wrapper
+        canvasWrapper.addEventListener('mousemove', (e) => handleInspect(e.clientX, e.clientY, false));
+        canvasWrapper.addEventListener('mouseleave', hideInspector);
+
+        canvasWrapper.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 0) {
+                handleInspect(e.touches[0].clientX, e.touches[0].clientY, true);
+            }
+        }, { passive: true });
+        canvasWrapper.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                handleInspect(e.touches[0].clientX, e.touches[0].clientY, true);
+            }
+        }, { passive: true });
+        canvasWrapper.addEventListener('touchend', () => {
+            // Keep HUD visible briefly on touch end? Hide lens cleanly
+            zoomLens.style.opacity = '0';
+        });
+
+        // Photo Upload Handling
+        function loadImageFile(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                showToast('Please select a valid image file');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    state.image = img;
+                    initialUploadOverlay.classList.add('hidden');
+                    renderPortrait();
+                    showToast('Portrait transformed into 52+ languages 🤍');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        heroUploadBtn.addEventListener('click', () => photoInput.click());
+        barUploadBtn.addEventListener('click', () => photoInput.click());
+        photoInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                loadImageFile(e.target.files[0]);
+            }
+        });
+
+        // Drag and Drop onto Canvas
+        ['dragenter', 'dragover'].forEach(evt => {
+            canvasWrapper.addEventListener(evt, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                canvasWrapper.classList.add('dragover');
+            });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+            canvasWrapper.addEventListener(evt, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                canvasWrapper.classList.remove('dragover');
+            });
+        });
+        canvasWrapper.addEventListener('drop', (e) => {
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+                loadImageFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        // Sliders
+        sliderContrast.addEventListener('input', (e) => {
+            state.contrast = parseFloat(e.target.value);
+            valContrast.textContent = state.contrast.toFixed(2);
+            renderPortrait();
+        });
+        sliderDensity.addEventListener('input', (e) => {
+            state.density = parseFloat(e.target.value);
+            valDensity.textContent = `${state.density}px`;
+            renderPortrait();
+        });
+        sliderBrightness.addEventListener('input', (e) => {
+            state.brightness = parseFloat(e.target.value);
+            valBrightness.textContent = state.brightness.toFixed(2);
+            renderPortrait();
+        });
+
+        // Toggle Zoom Lens
+        toggleLensBtn.addEventListener('click', () => {
+            state.lensEnabled = !state.lensEnabled;
+            toggleLensBtn.classList.toggle('bg-white/15', state.lensEnabled);
+            toggleLensBtn.classList.toggle('border-white/25', state.lensEnabled);
+            toggleLensBtn.classList.toggle('bg-white/5', !state.lensEnabled);
+            toggleLensBtn.classList.toggle('text-neutral-500', !state.lensEnabled);
+            toggleLensBtn.classList.toggle('border-white/10', !state.lensEnabled);
+            if (!state.lensEnabled) zoomLens.style.opacity = '0';
+            showToast(state.lensEnabled ? 'Zoom Lens ON' : 'Zoom Lens OFF');
+        });
+
+        // Toggle Sliders Panel
+        toggleSlidersBtn.addEventListener('click', () => {
+            slidersPanel.classList.toggle('hidden');
+        });
+
+        // Save Portrait as PNG
+        saveBtn.addEventListener('click', () => {
+            const link = document.createElement('a');
+            link.download = 'i-love-you-portrait.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('Portrait saved as PNG!');
+        });
+
+        // Clean Mode Toggle
+        cleanModeBtn.addEventListener('click', () => {
+            state.cleanMode = true;
+            document.body.classList.add('clean-mode');
+            showToast('Clean mode ready for screen recording');
+        });
+        exitCleanBtn.addEventListener('click', () => {
+            state.cleanMode = false;
+            document.body.classList.remove('clean-mode');
+        });
+
+        // Resize Handler
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(renderPortrait, 120);
+        });
+
+        // Initial Render on Load
+        window.onload = function () {
+            renderPortrait();
+        };
+    </script>
+</body>
+</html>
