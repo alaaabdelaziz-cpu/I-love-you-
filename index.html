@@ -265,27 +265,34 @@
             </div>
 
             <!-- Collapsible Sliders Panel -->
-            <div id="sliders-panel" class="grid grid-cols-3 gap-3 mt-3 pt-3 border-t border-white/10">
+            <div id="sliders-panel" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3 pt-3 border-t border-white/10">
                 <div class="flex flex-col gap-1.5">
                     <div class="flex justify-between text-[10px] text-neutral-400">
                         <span>Contrast</span>
-                        <span id="val-contrast" class="text-white font-mono-code">1.45</span>
+                        <span id="val-contrast" class="text-white font-mono-code">1.60</span>
                     </div>
-                    <input id="slider-contrast" type="range" min="0.8" max="2.6" step="0.05" value="1.45" />
+                    <input id="slider-contrast" type="range" min="0.8" max="2.8" step="0.05" value="1.60" />
                 </div>
                 <div class="flex flex-col gap-1.5">
                     <div class="flex justify-between text-[10px] text-neutral-400">
                         <span>Density</span>
                         <span id="val-density" class="text-white font-mono-code">7px</span>
                     </div>
-                    <input id="slider-density" type="range" min="5" max="12" step="0.5" value="7" />
+                    <input id="slider-density" type="range" min="5" max="14" step="0.5" value="7" />
                 </div>
                 <div class="flex flex-col gap-1.5">
                     <div class="flex justify-between text-[10px] text-neutral-400">
                         <span>Bright</span>
-                        <span id="val-brightness" class="text-white font-mono-code">1.05</span>
+                        <span id="val-brightness" class="text-white font-mono-code">1.10</span>
                     </div>
-                    <input id="slider-brightness" type="range" min="0.6" max="1.6" step="0.05" value="1.05" />
+                    <input id="slider-brightness" type="range" min="0.6" max="1.8" step="0.05" value="1.10" />
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <div class="flex justify-between text-[10px] text-neutral-400">
+                        <span>Clarity</span>
+                        <span id="val-clarity" class="text-white font-mono-code">22%</span>
+                    </div>
+                    <input id="slider-clarity" type="range" min="0" max="0.6" step="0.02" value="0.22" />
                 </div>
             </div>
         </div>
@@ -384,20 +391,25 @@
         const sliderContrast = document.getElementById('slider-contrast');
         const sliderDensity = document.getElementById('slider-density');
         const sliderBrightness = document.getElementById('slider-brightness');
+        const sliderClarity = document.getElementById('slider-clarity');
         const valContrast = document.getElementById('val-contrast');
         const valDensity = document.getElementById('val-density');
         const valBrightness = document.getElementById('val-brightness');
+        const valClarity = document.getElementById('val-clarity');
         const toast = document.getElementById('toast');
 
         // App State
         const state = {
             image: null,
-            contrast: 1.45,
-            density: 7, // base font size in CSS px
-            brightness: 1.05,
+            contrast: 1.60,
+            density: 7, // font size on internal 1200px-wide high-res canvas
+            brightness: 1.10,
+            clarity: 0.22, // subtle sharp B&W base photo blend (0 = pure text)
             lensEnabled: true,
             cleanMode: false,
-            spatialMap: [] // stores { x, y, w, h, phrase, lang }
+            internalW: 1200,
+            internalH: 1500,
+            spatialMap: [] // stores { y, h, items: [{ x, w, phrase, lang }] }
         };
 
         // Toast Helper
@@ -450,169 +462,194 @@
             s1.addColorStop(1, 'rgba(5,5,5,0)');
             octx.fillStyle = s1;
             octx.beginPath();
-            octx.ellipse(140, 505, 130, 110, 0, 0, Math.PI * 2);
+            octx.ellipse(140, 500, 130, 160, 0, 0, Math.PI * 2);
             octx.fill();
 
-            // Right face (her leaning close)
-            const g2 = octx.createRadialGradient(302, 315, 10, 302, 325, 86);
+            // Right face (her)
+            const g2 = octx.createRadialGradient(300, 315, 10, 300, 325, 86);
             g2.addColorStop(0, '#ffffff');
-            g2.addColorStop(0.65, '#999999');
+            g2.addColorStop(0.65, '#8a8a8a');
             g2.addColorStop(1, 'rgba(10,10,10,0)');
             octx.fillStyle = g2;
             octx.beginPath();
-            octx.ellipse(302, 325, 64, 80, 0.1, 0, Math.PI * 2);
+            octx.ellipse(300, 325, 64, 80, 0.08, 0, Math.PI * 2);
             octx.fill();
 
             // Right shoulder
-            const s2 = octx.createRadialGradient(335, 500, 15, 335, 515, 150);
-            s2.addColorStop(0, '#e5e5e5');
+            const s2 = octx.createRadialGradient(340, 490, 15, 340, 510, 155);
+            s2.addColorStop(0, '#d4d4d4');
             s2.addColorStop(1, 'rgba(5,5,5,0)');
             octx.fillStyle = s2;
             octx.beginPath();
-            octx.ellipse(335, 515, 125, 105, 0, 0, Math.PI * 2);
-            octx.fill();
-
-            // Subtle dark heart outline in the top center glow
-            octx.fillStyle = 'rgba(255,255,255,0.22)';
-            octx.beginPath();
-            const hx = 240, hy = 155, hs = 28;
-            octx.moveTo(hx, hy + hs * 0.3);
-            octx.bezierCurveTo(hx, hy, hx - hs, hy, hx - hs, hy + hs * 0.45);
-            octx.bezierCurveTo(hx - hs, hy + hs * 0.95, hx, hy + hs * 1.25, hx, hy + hs * 1.55);
-            octx.bezierCurveTo(hx, hy + hs * 1.25, hx + hs, hy + hs * 0.95, hx + hs, hy + hs * 0.45);
-            octx.bezierCurveTo(hx + hs, hy, hx, hy, hx, hy + hs * 0.3);
+            octx.ellipse(340, 510, 125, 155, 0, 0, Math.PI * 2);
             octx.fill();
 
             return off;
         }
 
-        // Core Typographic Portrait Renderer
+        // Core High-Resolution Typographic Portrait Renderer
         function renderPortrait() {
             const rect = canvasWrapper.getBoundingClientRect();
             const cssW = Math.max(100, Math.floor(rect.width));
             const cssH = Math.max(100, Math.floor(rect.height));
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-            canvas.width = cssW * dpr;
-            canvas.height = cssH * dpr;
+            // Render on a razor-sharp internal 1200px-wide canvas regardless of screen size
+            const targetW = Math.max(1200, Math.floor(cssW * Math.min(window.devicePixelRatio || 1, 2)));
+            const aspect = cssH / cssW;
+            const targetH = Math.floor(targetW * aspect);
+
+            state.internalW = targetW;
+            state.internalH = targetH;
+
+            canvas.width = targetW;
+            canvas.height = targetH;
             canvas.style.width = `${cssW}px`;
             canvas.style.height = `${cssH}px`;
 
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
 
-            // Clear with deep black background
-            ctx.fillStyle = '#050505';
-            ctx.fillRect(0, 0, cssW, cssH);
+            // Clear with pure deep black background
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, targetW, targetH);
 
             // Source image (uploaded photo or placeholder)
             const source = state.image || createPlaceholderImage();
 
-            // Draw source onto offscreen canvas with "object-fit: cover" crop
+            // Draw source onto offscreen canvas with "object-fit: cover" crop at full internal resolution
             const off = document.createElement('canvas');
-            off.width = cssW;
-            off.height = cssH;
+            off.width = targetW;
+            off.height = targetH;
             const octx = off.getContext('2d', { willReadFrequently: true });
 
             const srcW = source.naturalWidth || source.width;
             const srcH = source.naturalHeight || source.height;
             const srcRatio = srcW / srcH;
-            const dstRatio = cssW / cssH;
+            const dstRatio = targetW / targetH;
 
             let drawW, drawH, offsetX, offsetY;
             if (srcRatio > dstRatio) {
-                drawH = cssH;
-                drawW = srcW * (cssH / srcH);
-                offsetX = (cssW - drawW) / 2;
+                drawH = targetH;
+                drawW = srcW * (targetH / srcH);
+                offsetX = (targetW - drawW) / 2;
                 offsetY = 0;
             } else {
-                drawW = cssW;
-                drawH = srcH * (cssW / srcW);
+                drawW = targetW;
+                drawH = srcH * (targetW / srcW);
                 offsetX = 0;
-                offsetY = (cssH - drawH) / 2;
+                offsetY = (targetH - drawH) / 2;
             }
 
             octx.drawImage(source, offsetX, offsetY, drawW, drawH);
-            const imgData = octx.getImageData(0, 0, cssW, cssH).data;
+            const imgDataObj = octx.getImageData(0, 0, targetW, targetH);
+            const imgData = imgDataObj.data;
 
-            // Typography & Grid Parameters
-            const fontSize = state.density;
-            const lineHeight = fontSize * 1.12;
-            const avgCharWidth = fontSize * 0.54;
             const contrast = state.contrast;
             const brightness = state.brightness;
 
+            // Compute high-contrast S-curve grayscale luminance map once for ultra-fast, sharp sampling
+            const lumMap = new Float32Array(targetW * targetH);
+            const bwData = state.clarity > 0 ? new Uint8ClampedArray(imgData.length) : null;
+
+            for (let i = 0, p = 0; i < imgData.length; i += 4, p++) {
+                // Perceived luminance (0..1)
+                let lum = (0.299 * imgData[i] + 0.587 * imgData[i + 1] + 0.114 * imgData[i + 2]) / 255;
+
+                // Apply brightness & contrast curve
+                lum = (lum - 0.5) * contrast + 0.5;
+                lum *= brightness;
+                lum = Math.max(0, Math.min(1, lum));
+
+                // Subtle smoothstep S-curve so dark backgrounds stay deep black and facial highlights pop
+                lum = lum * lum * (3 - 2 * lum);
+                lumMap[p] = lum;
+
+                if (bwData) {
+                    const v = Math.floor(lum * 255);
+                    bwData[i] = v;
+                    bwData[i + 1] = v;
+                    bwData[i + 2] = v;
+                    bwData[i + 3] = 255;
+                }
+            }
+
+            // Composite subtle high-contrast B&W base photo behind the text for razor-sharp clarity
+            if (state.clarity > 0 && bwData) {
+                const bwCanvas = document.createElement('canvas');
+                bwCanvas.width = targetW;
+                bwCanvas.height = targetH;
+                const bwCtx = bwCanvas.getContext('2d');
+                bwCtx.putImageData(new ImageData(bwData, targetW, targetH), 0, 0);
+
+                ctx.save();
+                ctx.globalAlpha = state.clarity;
+                ctx.drawImage(bwCanvas, 0, 0);
+                ctx.restore();
+            }
+
+            // Dense Micro-Typography Grid Parameters
+            const fontSize = state.density;
+            const lineHeight = fontSize * 0.96;
+
             ctx.textBaseline = 'top';
+            ctx.font = `600 ${fontSize}px "Inter", "Noto Sans", sans-serif`;
             state.spatialMap = [];
 
             let phraseIdx = 0;
-            const numRows = Math.ceil(cssH / lineHeight);
+            const numRows = Math.ceil(targetH / lineHeight);
+            const scaleToCss = cssW / targetW;
 
             for (let r = 0; r < numRows; r++) {
                 const y = r * lineHeight;
-                const sampleY = Math.min(cssH - 1, Math.max(0, Math.floor(y + lineHeight * 0.5)));
+                const sampleY = Math.min(targetH - 1, Math.max(0, Math.floor(y + lineHeight * 0.5)));
+                const rowOffset = sampleY * targetW;
 
-                // Offset start slightly per row for natural brick/editorial texture
-                let x = -((r * 19) % 45);
+                // Slight horizontal offset per row for an organic woven texture
+                let x = -((r * 23) % 60);
                 const rowItems = [];
 
-                while (x < cssW) {
+                while (x < targetW) {
                     const item = LOVE_PHRASES[phraseIdx % LOVE_PHRASES.length];
                     phraseIdx++;
 
                     const phraseText = item.phrase + ' · ';
-                    const estWidth = Math.max(fontSize * 3, phraseText.length * avgCharWidth);
+                    const phraseStartX = x;
 
-                    // Sample luminance at center of this phrase (or average of 3 points for crisp detail)
-                    const px = Math.min(cssW - 1, Math.max(0, Math.floor(x + estWidth * 0.5)));
-                    const idx = (sampleY * cssW + px) * 4;
-                    const R = imgData[idx];
-                    const G = imgData[idx + 1];
-                    const B = imgData[idx + 2];
+                    // Per-character exact pixel luminance rendering for razor-sharp edges (glasses, eyes, smiles)
+                    for (let c = 0; c < phraseText.length; c++) {
+                        const ch = phraseText[c];
+                        const charW = ctx.measureText(ch).width;
+                        const sampleX = Math.floor(x + charW * 0.5);
 
-                    // Perceived luminance (0..1)
-                    let lum = (0.299 * R + 0.587 * G + 0.114 * B) / 255;
+                        if (sampleX >= 0 && sampleX < targetW) {
+                            const lum = lumMap[rowOffset + sampleX];
 
-                    // Apply brightness & contrast curve
-                    lum = (lum - 0.5) * contrast + 0.5;
-                    lum *= brightness;
-                    lum = Math.max(0.03, Math.min(1, lum));
+                            // Skip near-pure-black pixels to keep backgrounds crisp and deep
+                            if (lum > 0.03) {
+                                const gray = Math.floor(45 + lum * 210);
+                                const alpha = Math.min(1, 0.10 + lum * 0.92);
+                                ctx.fillStyle = `rgba(${gray}, ${gray}, ${gray}, ${alpha})`;
+                                ctx.fillText(ch, x, y);
+                            }
+                        }
+                        x += charW;
+                    }
 
-                    // Render word-by-word or character-segment luminance for ultra-sharp faces
-                    const segFontWeight = lum > 0.62 ? '600' : (lum > 0.35 ? '500' : '400');
-                    ctx.font = `${segFontWeight} ${fontSize}px "Inter", "Noto Sans", sans-serif`;
-
-                    const actualWidth = ctx.measureText(phraseText).width;
-
-                    // Draw sub-segments for crisp photographic facial features
-                    const drawXStart = Math.max(0, Math.floor(x));
-                    const drawXEnd = Math.min(cssW, Math.ceil(x + actualWidth));
-
-                    if (drawXEnd > drawXStart) {
-                        const midX = Math.floor((drawXStart + drawXEnd) / 2);
-                        const midIdx = (sampleY * cssW + midX) * 4;
-                        let segLum = (0.299 * imgData[midIdx] + 0.587 * imgData[midIdx + 1] + 0.114 * imgData[midIdx + 2]) / 255;
-                        segLum = Math.max(0.04, Math.min(1, ((segLum - 0.5) * contrast + 0.5) * brightness));
-
-                        // Crisp white/silver tone with opacity proportional to luminance
-                        const grayVal = Math.floor(140 + segLum * 115);
-                        ctx.fillStyle = `rgba(${grayVal}, ${grayVal}, ${grayVal}, ${Math.min(1, 0.08 + segLum * 0.94)})`;
-                        ctx.fillText(phraseText, x, y);
-
-                        // Save to spatial map for fast hover/touch language inspection
+                    // Store CSS-space bounding box for instant mouse/touch language inspection
+                    const phraseCssW = (x - phraseStartX) * scaleToCss;
+                    const phraseCssX = phraseStartX * scaleToCss;
+                    if (phraseCssX + phraseCssW >= 0 && phraseCssX <= cssW) {
                         rowItems.push({
-                            x: x,
-                            w: actualWidth,
+                            x: phraseCssX,
+                            w: phraseCssW,
                             phrase: item.phrase,
                             lang: item.lang
                         });
                     }
-
-                    x += actualWidth;
                 }
 
                 state.spatialMap.push({
-                    y: y,
-                    h: lineHeight,
+                    y: y * scaleToCss,
+                    h: lineHeight * scaleToCss,
                     items: rowItems
                 });
             }
@@ -668,23 +705,23 @@
                     inspectorHud.style.transform = 'none';
                 }
             }
-
-            // Update Magnifying Zoom Lens
+            // Update Magnifying Zoom Lens (samples straight from the crisp 1200px+ internal canvas)
             if (state.lensEnabled) {
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
                 const lensSize = 112;
-                const zoom = 2.6;
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                const zoom = 1.6;
                 const srcRadius = (lensSize / 2) / zoom;
 
-                lensCtx.fillStyle = '#050505';
+                lensCtx.fillStyle = '#000000';
                 lensCtx.fillRect(0, 0, lensSize, lensSize);
 
                 lensCtx.drawImage(
                     canvas,
-                    (cssX - srcRadius) * dpr,
-                    (cssY - srcRadius) * dpr,
-                    (srcRadius * 2) * dpr,
-                    (srcRadius * 2) * dpr,
+                    cssX * scaleX - srcRadius,
+                    cssY * scaleY - srcRadius,
+                    srcRadius * 2,
+                    srcRadius * 2,
                     0,
                     0,
                     lensSize,
@@ -692,7 +729,7 @@
                 );
 
                 // Subtle crosshair dot in center of lens
-                lensCtx.fillStyle = 'rgba(255,255,255,0.4)';
+                lensCtx.fillStyle = 'rgba(255,255,255,0.45)';
                 lensCtx.beginPath();
                 lensCtx.arc(lensSize / 2, lensSize / 2, 1.5, 0, Math.PI * 2);
                 lensCtx.fill();
@@ -792,6 +829,11 @@
         sliderBrightness.addEventListener('input', (e) => {
             state.brightness = parseFloat(e.target.value);
             valBrightness.textContent = state.brightness.toFixed(2);
+            renderPortrait();
+        });
+        sliderClarity.addEventListener('input', (e) => {
+            state.clarity = parseFloat(e.target.value);
+            valClarity.textContent = `${Math.round(state.clarity * 100)}%`;
             renderPortrait();
         });
 
